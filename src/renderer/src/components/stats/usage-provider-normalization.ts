@@ -32,6 +32,7 @@ function getAntigravityNewInputTokens(summary: AntigravityUsageSummary | null): 
   if (!summary) {
     return 0
   }
+  // Antigravity `cachedInputTokens` already includes both cache-read and cache-write input tokens.
   return Math.max(summary.inputTokens - summary.cachedInputTokens, 0)
 }
 

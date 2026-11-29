@@ -6804,7 +6804,8 @@
           "sessionCount_one": "{{formatted}} session",
           "sessionCount_other": "{{formatted}} sessions",
           "enableAntigravity": "Enable Antigravity",
-          "noLocalUsageYetWithAntigravity": "No local Claude, Codex, OpenCode, Muse, or Antigravity usage found yet. The overview will populate after the next agent session writes token logs."
+          "noLocalUsageYetWithAntigravity": "No local Claude, Codex, OpenCode, Muse, or Antigravity usage found yet. The overview will populate after the next agent session writes token logs.",
+          "limitsSubtitle": "Live subscription rate-limit windows across connected accounts."
         },
         "share": {
           "card": {
@@ -6931,6 +6932,59 @@
           "refreshAriaLabel": "Refresh Antigravity usage",
           "emptyMessage": "No local Antigravity usage found yet for this scope.",
           "pricingNote": "Measured locally from Antigravity conversation stores without calling agy. Models without published API rates are excluded from estimated cost."
+        },
+        "UsageOverviewCostSection": {
+          "estTotalCost": "Est. API-equivalent cost",
+          "avgPerActiveDay": "Avg / active day",
+          "pricedProviders": "Priced providers",
+          "unpricedTokens": "Unpriced tokens",
+          "costByProvider": "Estimated cost by provider",
+          "costByProviderNote": "API-equivalent estimates from published reference rates. Subscription plans and unpublished models are marked unpriced.",
+          "noPublicPricing": "No public pricing",
+          "partialPricing": "Partial pricing"
+        },
+        "UsageOverviewLimitsSection": {
+          "remoteHostNote": "Subscription rate limits reflect the active account meters for this desktop session.",
+          "emptyTitle": "No active subscription quota meters",
+          "emptyDescription": "Connect an agent account in Settings to track live 5-hour, weekly, or monthly rate limits here.",
+          "manageAccounts": "Manage accounts",
+          "antigravityQuotaTitle": "Antigravity subscription quotas",
+          "antigravityQuotaNote": "Antigravity token and model history is scanned passively from local stores in the Tokens and Cost views without running agy in the background. To inspect live Google subscription quota windows, run /usage directly inside Antigravity."
+        },
+        "UsageOverviewModelTable": {
+          "title": "Models across providers",
+          "filterPlaceholder": "Filter models…",
+          "filterAria": "Filter models by name or provider",
+          "sortTokens": "Tokens",
+          "sortCost": "Cost",
+          "sortSessions": "Sessions",
+          "noMatches": "No models match \"{{query}}\".",
+          "colProvider": "Provider",
+          "colSessions": "Sessions",
+          "colTokens": "Tokens",
+          "colCache": "Cache",
+          "unpriced": "Unpriced",
+          "showMore": "Show {{count}} more",
+          "showLess": "Show fewer"
+        },
+        "UsageOverviewProviderCard": {
+          "toggleProvider": "Toggle {{provider}} usage tracking"
+        },
+        "UsageOverviewProviderChart": {
+          "title": "Daily tokens by provider",
+          "description": "Stacked daily token totals across active providers. Toggle chips to compare."
+        },
+        "UsageOverviewToolbar": {
+          "range7d": "7d",
+          "range30d": "30d",
+          "range90d": "90d",
+          "rangeAll": "All",
+          "viewAria": "Usage overview view",
+          "tabTokens": "Tokens",
+          "tabCost": "Cost",
+          "tabLimits": "Limits",
+          "scopeOrca": "Orca worktrees",
+          "scopeAll": "All local"
         }
       },
       "sparse": {

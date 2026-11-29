@@ -1,5 +1,5 @@
 import React from 'react'
-import { CircleHelp, Settings } from 'lucide-react'
+import { BarChart3, CircleHelp, Settings } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -41,9 +41,31 @@ export function useSetupMilestones(): SetupMilestones | null {
 export function SidebarSettingsHelpMenu(): React.JSX.Element {
   const t = useTranslate()
   const openSettingsPage = useAppStore((s) => s.openSettingsPage)
+  const openSettingsTarget = useAppStore((s) => s.openSettingsTarget)
   const milestones = useSetupMilestones()
+  const handleOpenStats = (): void => {
+    openSettingsTarget({ pane: 'stats', repoId: null })
+    openSettingsPage()
+  }
   return (
     <div className="flex items-center gap-1">
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon-xs"
+            type="button"
+            aria-label={t('auto.components.stats.stats.search.cb2430ae6a', 'Stats & Usage')}
+            className="text-muted-foreground"
+            onClick={handleOpenStats}
+          >
+            <BarChart3 className="size-3.5" />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="top" sideOffset={4}>
+          {t('auto.components.stats.stats.search.cb2430ae6a', 'Stats & Usage')}
+        </TooltipContent>
+      </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
           <Button

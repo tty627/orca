@@ -11,6 +11,7 @@ import {
   createMuseProvider,
   createOpenCodeProvider
 } from './usage-provider-normalization'
+import { formatCost, formatTokens } from './usage-formatters'
 import { getIntlLocale } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 
@@ -82,21 +83,9 @@ export function buildUsageOverview(input: UsageOverviewInput, t?: Translate): Us
 }
 
 export function formatUsageTokens(value: number, intlLocale: string = getIntlLocale()): string {
-  if (value >= 1_000_000_000) {
-    return `${(value / 1_000_000_000).toFixed(1)}B`
-  }
-  if (value >= 1_000_000) {
-    return `${(value / 1_000_000).toFixed(1)}M`
-  }
-  if (value >= 1_000) {
-    return `${(value / 1_000).toFixed(1)}k`
-  }
-  return value.toLocaleString(intlLocale)
+  return formatTokens(value, intlLocale)
 }
 
 export function formatUsageCost(value: number | null): string {
-  if (value === null) {
-    return 'n/a'
-  }
-  return value < 0.01 ? `$${value.toFixed(4)}` : `$${value.toFixed(2)}`
+  return formatCost(value)
 }

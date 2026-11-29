@@ -1,5 +1,5 @@
 import React from 'react'
-import { Loader2, LogIn, LogOut, Settings } from 'lucide-react'
+import { BarChart3, Loader2, LogIn, LogOut, Settings } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
@@ -115,6 +115,16 @@ export function AppRailAccountMenuContent({
         <Settings className="size-3.5" />
         {settingsLabel}
         {settingsShortcut ? <DropdownMenuShortcut>{settingsShortcut}</DropdownMenuShortcut> : null}
+      </DropdownMenuItem>
+      <DropdownMenuItem
+        onSelect={() => {
+          const store = useAppStore.getState()
+          store.openSettingsTarget({ pane: 'stats', repoId: null })
+          store.openSettingsPage()
+        }}
+      >
+        <BarChart3 className="size-3.5" />
+        {t('auto.components.stats.stats.search.cb2430ae6a', 'Stats & Usage')}
       </DropdownMenuItem>
       <DropdownMenuSeparator />
       {help.items}
